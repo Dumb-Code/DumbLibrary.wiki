@@ -107,7 +107,7 @@ public Animation get() {
     return this.animation;
 }
 ```
-Once that enum class is set up (should look somthing like [this](https://github.com/Dumb-Code/ProjectNublar/blob/master/src/main/java/net/dumbcode/projectnublar/client/render/dinosaur/DinosaurAnimations.java)), you'll need to have a way of storing the `ModelContainer`.   
+Once that enum class is set up (should look somthing like [this](https://github.com/Dumb-Code/ProjectNublar/blob/d969dcba13a3ab75cf0d3595e76446d3f8a06b49/src/main/java/net/dumbcode/projectnublar/client/render/dinosaur/EnumAnimation.java)), you'll need to have a way of storing the `ModelContainer`.   
 If your entity has only one "type" (will only need one animator for every growth stage) then you can just store it static, otherwise you'll have to have some sort of way of putting and getting the data from the entity. Once you've got a way of storing the `ModelContainer`, when the `ModelRegistryEvent` is fired, you'll need to set the ModelContainer. The constructor for ModelContainer is quite bulky, so ill explain what all of the parameters do.   
 * ResourceLocation regname - The resource location giving infomation about where the model is located. The main json should be under the following location: `"models/entities/" + regname.getResourcePath() + "/" + growthStageLowerCase + "/" + mainModelName`, with `growthStageLowerCase` being the lower case version name of the current growth stage, and `mainModelName` being taken from another parameter, `mainModelMap`
 * List<GrowthStage> growthStages - A list of acceptable growth stages. If the queried GrowthStage is not in the list, then it will default to `GrowthStage.ADULT`   
