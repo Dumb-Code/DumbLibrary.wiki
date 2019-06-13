@@ -1,1 +1,0 @@
-This contains all of the guides for the Json Utilities provided in DumbLibrary.
