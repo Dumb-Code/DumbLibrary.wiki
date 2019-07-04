@@ -6,12 +6,13 @@ In short, ECS is an architecture used to distribute properties to entities. It h
 
 If you're interested in reading more about ECS, [click here for the wiki article](https://en.wikipedia.org/wiki/Entity_component_system).
 
-#### Component Implementation
+### Composable Creature Entity
+Before we implement a component and system, you must have the entity you want to support components on extend the class **ComposableCreatureEntity**. This class extends the EntityCreature class and just makes things a little easier for you. If you really want, you can just implement the **ComponentWriteAccess** interface and add your own implementation.
+
+### Component Implementation
 Let's walk through a very basic implementation of a component. For this example, I'm going to use the idea of our metabolism [component](https://github.com/Dumb-Code/DumbLibrary/blob/master/src/main/java/net/dumbcode/dumblibrary/server/entity/component/impl/MetabolismComponent.java).
 
-To begin, you must have the entity you want to support components on extend the class **ComposableCreatureEntity**. This class extends the EntityCreature class and just makes things a little easier for you. If you really want, you can just implement the **ComponentWriteAccess** interface and add your own implementation.
-
-After that you're ready to make your first component. This is what a basic component looks like:
+This is what a basic component looks like:
 ```java 
 public class MetabolismComponent implements FinalizableComponent {
     
@@ -29,5 +30,70 @@ public class MetabolismComponent implements FinalizableComponent {
     }
 }
 ```
-**Note** that the component class doesn't have to implement FinalizableComponent and may instead implement EntityComponent. FinalizableComponent implements EntityComponent and adds a method that will be called on the compontents initialization.
+**Note:** that the component class doesn't have to implement FinalizableComponent and may instead implement EntityComponent. FinalizableComponent implements EntityComponent and adds a method that will be called on the compontents initialization.
 
+Now let's add some functionality to this component. What are some of the things a metabolism has? Hunger, Thirst, Maximum hydration and maxium food. So let's add these types of things into our component.
+```java
+public class MetabolismComponent implements FinalizableComponent {
+
+    public int food;
+    public int water;
+    public int foodRate;
+    public int waterRate;
+
+    @Override
+    public NBTTagCompound serialize(NBTTagCompound compound) {
+        compound.setInteger("food", this.food);
+        compound.setInteger("water", this.water);
+        return compound;
+    }
+
+    @Override
+    public void deserialize(NBTTagCompound compound) {
+        this.food = compound.getInteger("food");
+        this.water = compound.getInteger("water");
+    }
+
+    @Override
+    public void finalizeComponent(ComponentAccess entity) {
+        // Other stuff you wanted to be done before the component is made.
+    }
+```
+If you wanted to stop here, this could be your entire component. Remember that a component is really just an entity property. Most of the time they aren't going to be very large. However, we are going to add in some more functionality. DumbLibrary supports Component storage classes, which allows you to easily create components from Json values. Let's take a look at the storage class for the metabolism component.
+```java
+public static class Storage implements EntityComponentStorage<MetabolismComponent> {
+
+        // Max Food and water that the entity can have.
+        private int maxFood;
+        private int maxWater;
+        // Rate that the food and water decrease every second
+        private int waterRate = 1;
+        private int foodRate = 1;
+
+        @Override
+        public MetabolismComponent construct() {
+            MetabolismComponent component = new MetabolismComponent();
+            component.food = this.maxFood;
+            component.water = this.maxWater;
+            component.waterRate = this.waterRate;
+            component.foodRate = this.foodRate;
+            return component;
+        }
+
+        @Override
+        public void readJson(JsonObject json) {
+            this.maxFood = json.get("max_food").getAsInt();
+            this.maxWater = json.get("max_water").getAsInt();
+            this.waterRate = json.get("water_rate").getAsInt();
+            this.foodRate = json.get("food_rate").getAsInt();
+        }
+
+        @Override
+        public void writeJson(JsonObject json) {
+            json.addProperty("max_food", this.maxFood);
+            json.addProperty("max_water", this.maxWater);
+            json.addProperty("water_rate", this.waterRate);
+            json.addProperty("food_rate", this.foodRate);
+        }
+    }
+```
