@@ -126,3 +126,5 @@ public class EntityComponentTypes {
 TODO:
 ### Registering a System
 TODO:
+### Adding the System and Component to an Entity.
+TODO:
