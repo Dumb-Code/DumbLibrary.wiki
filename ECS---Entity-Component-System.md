@@ -32,7 +32,7 @@ public class MetabolismComponent implements FinalizableComponent {
 ```
 **Note:** that the component class doesn't have to implement FinalizableComponent and may instead implement EntityComponent. FinalizableComponent implements EntityComponent and adds a method that will be called on the compontents initialization.
 
-Now let's add some functionality to this component. What are some of the things a metabolism has? Hunger, Thirst, Maximum hydration and maxium food. So let's add these types of things into our component.
+Now let's add some functionality to this component. What are some of the things a metabolism has? Food, Water, and the rate they decrease. So let's add these types of things into our component.
 ```java
 public class MetabolismComponent implements FinalizableComponent {
 
@@ -97,3 +97,32 @@ public static class Storage implements EntityComponentStorage<MetabolismComponen
         }
     }
 ```
+Remember that this is a nested class inside of the metabolism component.
+
+**Note:** If there is anything about this that you don't understand or don't find intuitive, please ask us questions or snoop around the dumblibrary code to get a better understanding.
+
+### Registering a Component
+Registering a new component is fairly easy. Just register it through a normal event like so:
+```java
+@Mod.EventBusSubscriber(modid = YourMod.MODID)
+@GameRegistry.ObjectHolder(YourMod.MODID)
+public class EntityComponentTypes {
+
+    public static final EntityComponentType<MetabolismComponent, MetabolismComponent.Storage> METABOLISM = InjectedUtils.injected();
+
+    @SubscribeEvent
+    public static void onRegisterComponents(RegisterComponentsEvent event) {
+        event.getRegistry().register(
+                SimpleComponentType.builder(MetabolismComponent.class, MetabolismComponent.Storage.class)
+                        .withIdentifier(new ResourceLocation(YourMod.MODID, "metabolism"))
+                        .withStorage(MetabolismComponent.Storage::new)
+                        .withConstructor(MetabolismComponent::new)
+                        .build()
+        );
+    }
+}
+```
+### System Implementation
+TODO:
+### Registering a System
+TODO:
