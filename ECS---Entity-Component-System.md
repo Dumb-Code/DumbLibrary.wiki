@@ -11,7 +11,8 @@ Let's walk through a very basic implementation of a component and system. For th
 
 To begin, you must have the entity you want to support components on extend the class **ComposableCreatureEntity**. This class extends the EntityCreature class and just makes things a little easier for you. If you really want, you can just implement the **ComponentWriteAccess** interface and add your own implementation.
 
-After that you're ready to make your first component. ```java 
+After that you're ready to make your first component. 
+```java 
 public class MetabolismComponent implements FinalizableComponent {
     
     public int food;
