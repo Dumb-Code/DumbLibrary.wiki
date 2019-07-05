@@ -2,14 +2,16 @@
 This going to be a very basic overview of the DumbLibrary implementation of an Entity Component System, and how to use it.
 
 To begin, let's iterate through what an **Entity Component System**, or **ECS** for short, actually is: 
-In short, ECS is an architecture used to distribute properties to entities. It has two main parts: A **Component**, and a **System**. A component is the property itself. For example: Metabolism or a certain AI. While, a system is what makes changes to the corresponding component. Not every component needs a system, but every system needs a component. In DumbLibrary, the systems are ran every tick to update the components.
+In short, ECS is an architecture used to distribute properties to entities. It has two main parts: A **Component**, and a **System**. A component is the property itself, and is used to store values and configurations for said property. For example: Metabolism or a certain AI. A system is what makes changes to the corresponding component or entity. In DumbLibrary, the systems are ran every tick to update the components or entity.
 
 If you're interested in reading more about ECS, [click here for the wiki article](https://en.wikipedia.org/wiki/Entity_component_system).
 
 ### Composable Creature Entity
-Before we implement a component and system, you must have the entity you want to support components on extend the class **ComposableCreatureEntity**. This class extends the EntityCreature class and just makes things a little easier for you. If you really want, you can just implement the **ComponentWriteAccess** interface and add your own implementation.
+***
+Before we implement a component and system, you may want to have the entity you want to support components on extend the class **ComposableCreatureEntity**. This class extends the EntityCreature class and just makes things a little easier for you. If you really want, you can just implement the **ComponentWriteAccess** interface and add your own implementation.
 
 ### Component Implementation
+***
 Let's walk through a very basic implementation of a component. For this example, I'm going to use the idea of our metabolism [component](https://github.com/Dumb-Code/DumbLibrary/blob/master/src/main/java/net/dumbcode/dumblibrary/server/entity/component/impl/MetabolismComponent.java).
 
 This is what a basic component looks like:
@@ -102,6 +104,7 @@ Remember that this is a nested class inside of the metabolism component.
 **Note:** If there is anything about this that you don't understand or don't find intuitive, please ask us questions or snoop around the dumblibrary code to get a better understanding.
 
 ### Registering a Component
+***
 Registering a new component is fairly easy. Just register it through a normal event like so:
 ```java
 @Mod.EventBusSubscriber(modid = YourMod.MODID)
@@ -123,6 +126,8 @@ public class EntityComponentTypes {
 }
 ```
 ### System Implementation
+***
 TODO:
 ### Registering a System
+***
 TODO:
