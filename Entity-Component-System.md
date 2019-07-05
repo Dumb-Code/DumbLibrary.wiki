@@ -1,5 +1,10 @@
 ## Table of Contents
-[Composable Creature Entity](#Composable-Creature-Entity)
+* [About ECS](#Entity-Component-System)  
+* [Composable Creature Entity](#Composable-Creature-Entity)  
+* [Component Implementation](#Component-Implementation)  
+* [Registering a Component](#Registering-a-Component)  
+* [System Implementation](#System-Implementation)  
+* [Registering a System](#Registering-a-System)  
 
 ## Entity Component System
 This going to be a very basic overview of the DumbLibrary implementation of an Entity Component System, and how to use it.
