@@ -135,7 +135,25 @@ public class EntityComponentTypes {
 ```
 ### System Implementation
 ***
-TODO:
+Now let's walk through a basic implementation of a system. I'm going to continue to use the metabolism as an example. It's system can be found [here](https://github.com/Dumb-Code/DumbLibrary/blob/master/src/main/java/net/dumbcode/dumblibrary/server/entity/system/impl/MetabolismSystem.java)
+
+This is what the basic implementation of a system looks like:
+```java
+public enum MetabolismSystem implements EntitySystem {
+    INSTANCE;
+
+    @Override
+    public void populateBuffers(EntityManager manager) {
+    }
+
+    @Override
+    public void update() {
+    }
+}
+```
+**Note:** We are using an enum because an enumeration is a singleton, and systems are something that need to always exist when the mod is running because they are called continuously.
+
+
 ### Registering a System
 ***
 TODO:
