@@ -9,7 +9,7 @@ In short, ECS is an architecture used to distribute properties to entities. It h
 
 If you're interested in reading more about ECS, [click here for the wiki article](https://en.wikipedia.org/wiki/Entity_component_system).
 
-###Composable Creature Entity
+### Composable Creature Entity
 ***
 Before we implement a component and system, you may want to have the entity you want to support components on extend the class **ComposableCreatureEntity**. This class extends the EntityCreature class and just makes things a little easier for you. If you really want, you can just implement the **ComponentWriteAccess** interface and add your own implementation.
 
