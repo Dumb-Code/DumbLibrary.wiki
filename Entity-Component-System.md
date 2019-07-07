@@ -3,9 +3,9 @@
 * [Composable Creature Entity](#Composable-Creature-Entity)  
 * [Component Implementation](#Component-Implementation)  
 * [Registering a Component](#Registering-a-Component)  
+* [Adding a Component to an Entity](#Adding-a-Component-to-an-Entity) 
 * [System Implementation](#System-Implementation)  
-* [Registering a System](#Registering-a-System)  
-* [Adding a Component to an Entity](#Adding-a-Component-to-an-Entity)  
+* [Registering a System](#Registering-a-System)   
 
 ## Entity Component System
 This going to be a very basic overview of the DumbLibrary implementation of an Entity Component System, and how to use it.
@@ -134,6 +134,16 @@ public class EntityComponentTypes {
     }
 }
 ```
+### Adding a Component to an Entity
+***
+First make sure properly registered your components. Once that's done, in your entities class, override the method attachComponents() and attach a component like so:
+```java
+@Override
+protected void attachComponents() {
+    this.attachComponent(WhereYouRegisteredYourComponent.COMPONENT_NAME);
+}
+```
+Then that's it, you have added your component to the entity.
 ### System Implementation
 ***
 Now let's walk through a basic implementation of a system. I'm going to continue to use the metabolism as an example. It's system can be found [here](https://github.com/Dumb-Code/DumbLibrary/blob/master/src/main/java/net/dumbcode/dumblibrary/server/entity/system/impl/MetabolismSystem.java)
@@ -201,13 +211,3 @@ public static void register(RegisterSystemsEvent event) {
     event.registerSystem(HerdSystem.INSTANCE);
 }
 ```
-### Adding a Component to an Entity
-***
-First make sure properly registered your components. Once that's done, in your entities class, override the method attachComponents() and attach a component like so:
-```java
-@Override
-protected void attachComponents() {
-    this.attachComponent(WhereYouRegisteredYourComponent.COMPONENT_NAME);
-}
-```
-Then that's it, you have added your component to the entity.
