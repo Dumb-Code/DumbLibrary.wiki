@@ -153,7 +153,50 @@ public enum MetabolismSystem implements EntitySystem {
 ```
 **Note:** We are using an enum because an enumeration is a singleton, and systems are something that need to always exist when the mod is running because they are called continuously.
 
+Now let's add some functionality and explain what each line does.
+```java
+public enum MetabolismSystem implements EntitySystem {
+    // Grabs the instance of this enumeration.
+    INSTANCE;
 
+    // Creates a temporary MetabolismComponent Array
+    private MetabolismComponent[] metabolism = new MetabolismComponent[0];
+    // Creates an temporary Entity array
+    private Entity[] entities = new Entity[0];
+
+    @Override
+    public void populateBuffers(EntityManager manager) {
+        // Resolves all the information about the component, such as the entities with the component.
+        EntityFamily family = manager.resolveFamily(EntityComponentTypes.METABOLISM);
+        // Changes the metabolism array to a new array with the size of entities with this component.
+        this.metabolism = family.populateBuffer(EntityComponentTypes.METABOLISM, this.metabolism);
+        // Changes the entities array to an array containing all of the entities with this component.
+        this.entities = family.getEntities();
+    }
+
+    @Override
+    public void update() {
+        // Goes through every component once a second and updates the food and water
+        // based on the rates inside the metabolism.
+        for (int i = 0; i < this.metabolism.length; i++) {
+            if(this.entities[i].ticksExisted % 20 == 0) {
+                MetabolismComponent meta = metabolism[i];
+                meta.food -= meta.foodRate;
+                meta.water -= meta.waterRate;
+            }
+        }
+    }
+}
+```
 ### Registering a System
 ***
-TODO:
+To register a system, you need to use the [RegisterSystemsEvent](https://github.com/Dumb-Code/DumbLibrary/blob/master/src/main/java/net/dumbcode/dumblibrary/server/entity/system/RegisterSystemsEvent.java) Like so:
+```java
+@SubscribeEvent
+public static void register(RegisterSystemsEvent event) {
+    event.registerSystem(AgeSystem.INSTANCE);
+    event.registerSystem(MultipartSystem.INSTANCE);
+    event.registerSystem(MetabolismSystem.INSTANCE);
+    event.registerSystem(HerdSystem.INSTANCE);
+}
+```
