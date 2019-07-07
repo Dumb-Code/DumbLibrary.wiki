@@ -5,6 +5,7 @@
 * [Registering a Component](#Registering-a-Component)  
 * [System Implementation](#System-Implementation)  
 * [Registering a System](#Registering-a-System)  
+* [Adding a Component to an Entity](#Adding-a-Component-to-an-Entity)  
 
 ## Entity Component System
 This going to be a very basic overview of the DumbLibrary implementation of an Entity Component System, and how to use it.
@@ -200,3 +201,13 @@ public static void register(RegisterSystemsEvent event) {
     event.registerSystem(HerdSystem.INSTANCE);
 }
 ```
+### Adding a Component to an Entity
+***
+First make sure properly registered your components. Once that's done, in your entities class, override the method attachComponents() and attach a component like so:
+```java
+@Override
+protected void attachComponents() {
+    this.attachComponent(WhereYouRegisteredYourComponent.COMPONENT_NAME);
+}
+```
+Then that's it, you have added your component to the entity.
