@@ -179,3 +179,20 @@ D:.
                     ├───duck_sitting_4.tbl
                     └───duck_sitting_5.tbl
 ```
+## Playing the animation
+Once you've set it all up, playing the animation is very easy. You want to cal the animation container when the animation starts, calling it every tick will cause the animation to behave weird:
+```java
+public void startSitting() {
+    this.sittingTicks = 0;
+    this.container.playAnimation(ModAnimationData.SITTING);
+}
+
+public void startRunning() {
+    this.running = true;
+    this.container.playAnimation(ModAnimationData.RUNNING);
+}
+```` 
+You can also define the animation to have certian attributes. For example, we want the running animation to loop, so we can do:
+```java
+this.container.playAnimation(ModAnimationData.RUNNING.createEntry().loop())
+```
