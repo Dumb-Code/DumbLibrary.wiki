@@ -1,9 +1,9 @@
 # Non ECS
 Definitions
  - AnimationContainer - holds all the animation data 
- - EntityAnimationContainer - holds all the animation state for a spefic entity
- - SingleAnimationEntityContainer - an implimentation of `EntityAnimationContainer` that runs a single animation at a time  
- - ChannelEntityAnimationContainer - an implimentation of `EntityAnimationContainer` that can run multiple animations at once
+ - AnimationContainerEntry - holds all the animation state for a instance
+ - SingleAnimationContainerEntry - an implimentation of `AnimationContainerEntry` that runs a single animation at a time  
+ - ChannelAnimationContainerEntry - an implimentation of `AnimationContainerEntry` that can run multiple animations at once
 For this example, we're going to animate a mob called `duck` with the animations `running` and `sitting`
 ## Creating the `ModAnimationData` class
 Create a class to store the `AnimationContainer` and all of the `Animation`'s. An example of this is as below:
@@ -25,29 +25,29 @@ public class EntityDuck extends EntityCreature implements EntityWithAnimation {
     }
 
     @Override
-    public EntityAnimationContainer getEntityContainer() {
+    public AnimationContainerEntry getAnimationEntry() {
         return null;
     }
 }
 ```
 Next, create either an animation container (either single or channel)
 ### Single animation container
-Create the `SingleAnimationEntityContainer` field on the entity and return it on the `getEntityContainer` method:
+Create the `SingleAnimationContainerEntry` field on the entity and return it on the `getAnimationEntry` method:
 ```java
-private SingleAnimationEntityContainer container = new SingleAnimationEntityContainer(ModAnimationData.MY_ANIMATION_CONTAINER, this);
+private SingleAnimationContainerEntry entry = new SingleAnimationContainerEntry(ModAnimationData.MY_ANIMATION_CONTAINER, this);
 
 @Override
-public EntityAnimationContainer getEntityContainer() {
-    return this.container;
+public EntityAnimationContainer getAnimationEntry() {
+    return this.entry;
 }
 ```
 ### Channel animation container
-Create the `ChannelEntityAnimationContainer` field on the entity and return it on the `getEntityContainer` method:
+Create the `ChannelAnimationContainerEntry` field on the entity and return it on the `getAnimationEntry` method:
 ```java
-private ChannelEntityAnimationContainer container = new ChannelEntityAnimationContainer(ModAnimationData.MY_ANIMATION_CONTAINER, this, 10);
+private ChannelAnimationContainerEntry entry = new ChannelAnimationContainerEntry(ModAnimationData.MY_ANIMATION_CONTAINER, this, 10);
 
 @Override
-public EntityAnimationContainer getEntityContainer() {
+public EntityAnimationContainer getAnimationEntry() {
     return this.container;
 }
 ```
